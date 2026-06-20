@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>兩岸一家 · 歸鄉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+            background: #7a1a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px 10px 16px;
+            background-image:
+                radial-gradient(ellipse at 20% 0%, rgba(255, 200, 100, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(255, 200, 100, 0.06) 0%, transparent 50%);
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: linear-gradient(165deg, #b31b1b 0%, #8f1414 50%, #7a1111 100%);
+            border-radius: 28px 28px 24px 24px;
+            box-shadow:
+                0 16px 56px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(255, 215, 100, 0.15),
+                inset 0 1px 0 rgba(255, 215, 100, 0.08);
+            padding: 22px 18px 24px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 200, 80, 0.12);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 215, 100, 0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(255, 215, 100, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ===== 頂部金色星芒裝飾 ===== */
+        .header-ornament {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .header-ornament .star {
+            color: #f5d080;
+            font-size: 12px;
+            opacity: 0.5;
+            letter-spacing: 2px;
+        }
+        .header-ornament .line-gold {
+            flex: 1;
+            max-width: 40px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 100, 0.25));
+        }
+        .header-ornament .line-gold.right {
+            background: linear-gradient(90deg, rgba(255, 215, 100, 0.25), transparent);
+        }
+        .header-ornament .diamond-gold {
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 215, 100, 0.3);
+            transform: rotate(45deg);
+            display: inline-block;
+        }
+
+        /* ===== 主標題 ===== */
+        .main-title {
+            text-align: center;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 34px;
+            font-weight: 900;
+            color: #fff4e0;
+            letter-spacing: 8px;
+            line-height: 1.15;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+            margin-bottom: 2px;
+        }
+        .main-title .gold {
+            color: #f5d080;
+            text-shadow: 0 0 20px rgba(255, 215, 100, 0.15);
+        }
+        .main-title .sub {
+            display: block;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            letter-spacing: 10px;
+            color: rgba(255, 235, 200, 0.6);
+            margin-top: 2px;
+            border-top: 1px solid rgba(255, 215, 100, 0.12);
+            padding-top: 6px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===== 高山族故事 — 金色邊框 ===== */
+        .story-section {
+            background: rgba(255, 245, 230, 0.06);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-radius: 18px;
+            padding: 18px 16px 16px;
+            margin: 14px 0 18px;
+            border-left: 3px solid #f5d080;
+            border-right: 1px solid rgba(255, 215, 100, 0.08);
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 0 30px rgba(255, 215, 100, 0.02);
+        }
+        .story-section .label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 208, 128, 0.12);
+            color: #f5d080;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            padding: 2px 14px 2px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(245, 208, 128, 0.12);
+        }
+        .story-section .label .dot {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: #f5d080;
+            border-radius: 50%;
+        }
+        .story-section p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: rgba(255, 245, 230, 0.92);
+            text-indent: 2em;
+            margin-bottom: 8px;
+            font-weight: 300;
+            letter-spacing: 0.6px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+        .story-section p:last-child {
+            margin-bottom: 0;
+        }
+        .story-section .highlight {
+            color: #f5d080;
+            font-weight: 500;
+            background: linear-gradient(180deg, transparent 55%, rgba(245, 208, 128, 0.10) 55%);
+            padding: 0 2px;
+        }
+
+        /* ===== 保障措施 ===== */
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff4e0;
+            text-align: center;
+            letter-spacing: 6px;
+            margin: 18px 0 12px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .section-title .small {
+            display: block;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            color: rgba(255, 235, 200, 0.5);
+            letter-spacing: 4px;
+            margin-top: 2px;
+        }
+        .section-title .deco-line {
+            display: inline-block;
+            width: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 208, 128, 0.2));
+            vertical-align: middle;
+            margin: 0 6px;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 4px 0 2px;
+            position: relative;
+            z-index: 2;
+        }
+        .benefit-card {
+            background: rgba(255, 245, 230, 0.05);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-radius: 14px;
+            padding: 14px 8px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 100, 0.08);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        .benefit-card:active {
+            transform: scale(0.97);
+            background: rgba(255, 215, 100, 0.06);
+        }
+        .benefit-card .icon {
+            font-size: 22px;
+            display: block;
+            margin-bottom: 2px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        .benefit-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff4e0;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+        .benefit-card p {
+            font-size: 11px;
+            color: rgba(255, 235, 200, 0.6);
+            font-weight: 300;
+            line-height: 1.4;
+            margin-top: 1px;
+        }
+
+        /* ===== 勸君歸家 ===== */
+        .persuade-section {
+            text-align: center;
+            padding: 16px 0 6px;
+            position: relative;
+            z-index: 2;
+        }
+        .persuade-section .big-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: #fff4e0;
+            letter-spacing: 14px;
+            line-height: 1.15;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.2);
+        }
+        .persuade-section .big-title .accent {
+            color: #f5d080;
+            position: relative;
+        }
+        .persuade-section .big-title .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f5d080, transparent);
+            opacity: 0.2;
+            border-radius: 2px;
+        }
+
+        .persuade-text {
+            font-size: 14px;
+            color: rgba(255, 245, 230, 0.9);
+            line-height: 2;
+            letter-spacing: 1px;
+            max-width: 320px;
+            margin: 6px auto 10px;
+            font-weight: 300;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+        }
+        .persuade-text .em {
+            font-weight: 600;
+            color: #f5d080;
+            background: linear-gradient(180deg, transparent 55%, rgba(245, 208, 128, 0.08) 55%);
+            padding: 0 4px;
+        }
+        .persuade-text .small-note {
+            display: block;
+            font-size: 12px;
+            color: rgba(255, 235, 200, 0.5);
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+        .persuade-text .small-note.gold {
+            color: #f5d080;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .quote-block {
+            display: inline-block;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: #f5d080;
+            letter-spacing: 4px;
+            padding: 10px 22px;
+            border-top: 1px solid rgba(245, 208, 128, 0.12);
+            border-bottom: 1px solid rgba(245, 208, 128, 0.12);
+            border-radius: 40px;
+            background: rgba(255, 215, 100, 0.04);
+            margin: 6px 0 4px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(245, 208, 128, 0.05);
+        }
+        /* 已刪除 left-mark 和 right-mark 的樣式，因為元素已移除 */
+
+        /* ===== 聯絡渠道 ===== */
+        .contact-section {
+            background: rgba(255, 245, 230, 0.04);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border-radius: 22px;
+            padding: 20px 16px 22px;
+            margin: 16px 0 10px;
+            border: 1px solid rgba(255, 215, 100, 0.06);
+            position: relative;
+            z-index: 2;
+            box-shadow: inset 0 0 40px rgba(255, 215, 100, 0.01);
+        }
+        .contact-section .section-title {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .contact-item label {
+            font-size: 12px;
+            font-weight: 400;
+            color: rgba(255, 235, 200, 0.5);
+            letter-spacing: 2px;
+            padding-left: 4px;
+        }
+        .contact-item .field {
+            background: rgba(255, 245, 230, 0.04);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 215, 100, 0.08);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: rgba(255, 245, 230, 0.85);
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            transition: border 0.2s, box-shadow 0.2s;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            word-break: break-all;
+        }
+        .contact-item .field:focus-within {
+            border-color: rgba(245, 208, 128, 0.3);
+            box-shadow: 0 0 0 3px rgba(245, 208, 128, 0.04);
+        }
+        .contact-item .field .placeholder {
+            color: rgba(255, 235, 200, 0.25);
+            font-weight: 300;
+        }
+        .contact-item .field[contenteditable="true"]:empty::before {
+            content: '⋯';
+            color: rgba(255, 235, 200, 0.2);
+        }
+        .contact-item .field[contenteditable="true"]:focus {
+            outline: none;
+        }
+
+        /* ===== 按鈕 ===== */
+        .btn-send {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #f5d080, #dbb060);
+            border: none;
+            border-radius: 40px;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #7a1111;
+            letter-spacing: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 28px rgba(245, 208, 128, 0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            border: 1px solid rgba(255, 215, 100, 0.15);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .btn-send:active {
+            transform: scale(0.97);
+            box-shadow: 0 3px 12px rgba(245, 208, 128, 0.1);
+        }
+        .btn-send .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            animation: rippleAnim 0.7s ease-out;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ===== 底部 ===== */
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255, 235, 200, 0.25);
+            letter-spacing: 3px;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 215, 100, 0.04);
+            position: relative;
+            z-index: 2;
+        }
+        .footer-note .heart {
+            color: rgba(245, 208, 128, 0.3);
+            display: inline-block;
+            animation: pulseHeart 2.4s ease-in-out infinite;
+            font-size: 13px;
+        }
+        @keyframes pulseHeart {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+        .footer-note .chop {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 12px;
+            color: rgba(245, 208, 128, 0.15);
+            margin: 0 4px;
+        }
+
+        /* ===== 五角星裝飾 ===== */
+        .star-deco {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 2px 0 4px;
+            opacity: 0.08;
+            position: relative;
+            z-index: 1;
+        }
+        .star-deco span {
+            font-size: 8px;
+            color: #f5d080;
+            letter-spacing: 4px;
+        }
+
+        /* ===== 響應式微調 ===== */
+        @media (max-width: 380px) {
+            .container {
+                padding: 18px 14px 20px;
+            }
+            .main-title {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+            .main-title .sub {
+                font-size: 10px;
+                letter-spacing: 6px;
+            }
+            .persuade-section .big-title {
+                font-size: 34px;
+                letter-spacing: 10px;
+            }
+            .benefit-grid {
+                gap: 8px;
+            }
+            .benefit-card {
+                padding: 12px 6px 10px;
+            }
+            .benefit-card .icon {
+                font-size: 20px;
+            }
+            .benefit-card h4 {
+                font-size: 12px;
+            }
+            .section-title {
+                font-size: 17px;
+                letter-spacing: 4px;
+            }
+            .story-section p {
+                font-size: 13px;
+            }
+        }
+
+        @media (min-width: 421px) {
+            body {
+                padding: 20px;
+                align-items: center;
+            }
+            .container {
+                max-width: 440px;
+                border-radius: 36px;
+                padding: 30px 26px 28px;
+            }
+            .benefit-grid {
+                gap: 12px;
+            }
+            .benefit-card {
+                padding: 16px 12px 14px;
+            }
+            .main-title {
+                font-size: 38px;
+            }
+            .persuade-section .big-title {
+                font-size: 44px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 208, 128, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 頂部裝飾 ===== -->
+        <div class="header-ornament">
+            <span class="line-gold"></span>
+            <span class="diamond-gold"></span>
+            <span class="star">★</span>
+            <span style="color:rgba(255,215,100,0.2);font-size:10px;letter-spacing:4px;">歸 · 家</span>
+            <span class="star">★</span>
+            <span class="diamond-gold"></span>
+            <span class="line-gold right"></span>
+        </div>
+
+        <!-- ===== 主標題 ===== -->
+        <h1 class="main-title">
+            兩岸<span class="gold">一家</span>
+            <span class="sub">— 歸鄉之路 · 溫暖同行 —</span>
+        </h1>
+
+        <!-- ===== 高山族故事 ===== -->
+        <div class="story-section">
+            <div class="label">
+                <span class="dot"></span> 高山族 · 血脈故事
+                <span style="margin-left:6px;opacity:0.3;font-weight:300;">✦</span>
+            </div>
+            <p>
+                玉山是母親的裙擺，日月潭是父親的明鏡
+                — 高山族的古謠中，山與海都是家的延伸。
+                先祖們相信，靈魂與東南沿海的山水同源，海峽的季風年年吹送著故鄉的稻香。
+            </p>
+            <p>
+                相傳一位老獵人立於阿里山之巔，望見西邊海面浮出連綿山影，他告訴族人：
+                <span class="highlight">「那是對岸的親人，在為我們點燃篝火。」</span>
+                從此每年豐收祭，族人朝著西方歌唱，將新釀的小米酒灑向大海，祈願兩岸家人終能圍坐同一團火。
+            </p>
+            <p>
+                這片土地的每一支歌、每一段舞，都銘刻著與大陸割不斷的血緣與文化。
+                <span class="highlight">「家」</span> 永遠是高山族心中最溫暖的詞。
+            </p>
+        </div>
+
+        <!-- ===== 暖心保障 ===== -->
+        <h2 class="section-title">
+            <span class="deco-line"></span>
+            暖心保障
+            <span class="deco-line"></span>
+            <span class="small">— 以禮相待 · 敬重每一位歸鄉者 —</span>
+        </h2>
+
+        <div class="benefit-grid">
+            <div class="benefit-card">
+                <span class="icon">🍲</span>
+                <h4>免費餐食 · 住宿</h4>
+                <p>抵達即享熱食與安心居所</p>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">📞</span>
+                <h4>隨時聯絡家人</h4>
+                <p>一通電話，千里傳音</p>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">🏥</span>
+                <h4>免費醫療保障</h4>
+                <p>健康關懷，無後顧之憂</p>
+            </div>
+            <div class="benefit-card">
+                <span class="icon">🚢</span>
+                <h4>平安送返家鄉</h4>
+                <p>風波平定後，安全歸故里</p>
+            </div>
+        </div>
+
+        <!-- ===== 勸君歸家 ===== -->
+        <div class="persuade-section">
+            <div class="big-title">
+                勸<span class="accent">君</span>歸家
+            </div>
+            <p class="persuade-text">
+                <span class="em">你首先是兒子、兄弟或丈夫</span><br />
+                而後，才是一名軍人。<br />
+                戰爭從來沒有真正的勝利者，<br />
+                只有被剝奪的平靜與無盡的苦痛。<br />
+                <span class="small-note">家人的等候，是世間最珍貴的燈火。</span>
+                <span class="small-note gold" style="margin-top:2px;">保全性命，回到家中——</span>
+            </p>
+
+            <div class="quote-block">
+                歸來吧，山那邊的燈火為你亮著
+            </div>
+        </div>
+
+        <!-- ===== 聯絡渠道 ===== -->
+        <div class="contact-section">
+            <h2 class="section-title" style="margin-top:0;margin-bottom:12px;font-size:18px;">
+                <span class="deco-line"></span>
+                安全聯絡
+                <span class="deco-line"></span>
+                <span class="small" style="font-size:10px;">— 我們珍視每一份信任 —</span>
+            </h2>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <label>全名</label>
+                    <div class="field" contenteditable="true"><span class="placeholder">請填寫</span></div>
+                </div>
+                <div class="contact-item">
+                    <label>聯繫號碼</label>
+                    <div class="field" contenteditable="true"><span class="placeholder">請填寫</span></div>
+                </div>
+                <div class="contact-item">
+                    <label>所在區域</label>
+                    <div class="field" contenteditable="true"><span class="placeholder">請填寫</span></div>
+                </div>
+                <div class="contact-item">
+                    <label>留言 · 心聲</label>
+                    <div class="field" contenteditable="true" style="min-height:50px;align-items:flex-start;padding-top:12px;">
+                        <span class="placeholder">寫下你想對家人說的話…</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-send" id="sendBtn">
+                ✦ 一鍵發送 ✦
+            </button>
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer-note">
+            <span class="heart">♥</span> 無論身在何方，家永遠是心之所向 <span class="heart">♥</span>
+            <br />
+            <span style="opacity:0.3;font-size:10px;letter-spacing:2px;">— 願每一份思念都能抵達 —</span>
+            <div style="display:flex;justify-content:center;gap:16px;margin-top:6px;font-size:10px;opacity:0.12;letter-spacing:6px;">
+                <span class="chop">★</span> 山水同源 · 兩岸一家 <span class="chop">★</span>
+            </div>
+        </div>
+
+        <!-- ===== 五角星裝飾行 ===== -->
+        <div class="star-deco">
+            <span>★ ★ ★ ★ ★</span>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('sendBtn');
+
+            btn.addEventListener('click', function(e) {
+                // 漣漪
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const size = Math.max(rect.width, rect.height) * 0.5;
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (x - size / 2) + 'px';
+                ripple.style.top = (y - size / 2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 700);
+
+                // 按鈕反饋
+                const original = this.textContent;
+                this.textContent = '✦ 已送出 · 願平安 ✦';
+                this.style.letterSpacing = '4px';
+                this.style.background = 'linear-gradient(135deg, #e8c878, #c9a050)';
+                setTimeout(() => {
+                    this.textContent = original;
+                    this.style.letterSpacing = '10px';
+                    this.style.background = 'linear-gradient(135deg, #f5d080, #dbb060)';
+                }, 1800);
+            });
+
+            // 可編輯區域：佔位符處理
+            document.querySelectorAll('.field[contenteditable="true"]').forEach(el => {
+                el.addEventListener('focus', function() {
+                    const placeholder = this.querySelector('.placeholder');
+                    if (placeholder && this.textContent.trim() === placeholder.textContent.trim()) {
+                        this.textContent = '';
+                    }
+                });
+                el.addEventListener('blur', function() {
+                    if (this.textContent.trim() === '') {
+                        const label = this.closest('.contact-item')?.querySelector('label')?.textContent;
+                        if (label && label.includes('留言')) {
+                            this.innerHTML = '<span class="placeholder">寫下你想對家人說的話…</span>';
+                        } else {
+                            this.innerHTML = '<span class="placeholder">請填寫</span>';
+                        }
+                    }
+                });
+            });
+
+            console.log('🏮 兩岸一家 · 歸鄉之路 · 紅色黨政風（繁體）');
+        })();
+    </script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
